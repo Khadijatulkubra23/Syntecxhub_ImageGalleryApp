@@ -1,0 +1,171 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #0d0d0d;
+  color: #ffffff;
+  min-height: 100vh;
+}
+
+.hero {
+  text-align: center;
+  padding: 90px 20px 55px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: #888;
+  margin-bottom: 18px;
+  font-weight: 600;
+}
+
+.hero h1 {
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  font-weight: 700;
+  letter-spacing: -2px;
+  margin-bottom: 18px;
+}
+
+.subtitle {
+  max-width: 550px;
+  margin: 0 auto;
+  color: #888;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.gallery {
+  width: min(1200px, 90%);
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 22px;
+}
+
+.gallery-item {
+  position: relative;
+  height: 380px;
+
+  overflow: hidden;
+  border-radius: 18px;
+
+  background: #151515;
+
+  cursor: pointer;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  display: block;
+
+  transition:
+    transform 0.6s ease,
+    opacity 0.6s ease,
+    filter 0.6s ease;
+}
+
+
+.gallery-item:hover img {
+  transform: scale(1.08);
+  opacity: 0.65;
+  filter: brightness(0.8);
+}
+
+.caption {
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  padding: 70px 25px 25px;
+
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.9),
+    rgba(0, 0, 0, 0)
+  );
+
+  transform: translateY(20px);
+  opacity: 0;
+
+  transition:
+    transform 0.45s ease,
+    opacity 0.45s ease;
+}
+
+
+.gallery-item:hover .caption {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+
+.caption h2 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+
+.caption p {
+  font-size: 13px;
+  color: #b5b5b5;
+}
+
+
+footer {
+  text-align: center;
+  padding: 60px 20px 35px;
+
+  color: #555;
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .hero {
+    padding: 65px 20px 45px;
+  }
+
+  .hero h1 {
+    letter-spacing: -1px;
+  }
+
+  .gallery {
+    width: 92%;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .gallery-item {
+    height: 330px;
+  }
+
+  .caption {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
